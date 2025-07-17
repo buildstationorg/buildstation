@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import '@rainbow-me/rainbowkit/styles.css';
@@ -6,6 +7,7 @@ import type { Metadata } from 'next'
 import Footer from "@/components/footer";
 import { Providers } from '@/app/providers';
 import { ThemeProvider } from "@/components/theme-provider"
+
 
 const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"] });
 
@@ -46,6 +48,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <Script
+        defer
+        src="https://analytics.zxstim.com/script.js"
+        data-website-id="aa597570-fc27-419d-840b-4300230e8c4c"
+      />
       <body className={jetBrainsMono.className}>
         <ThemeProvider
           attribute="class"
